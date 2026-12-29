@@ -3,5 +3,7 @@
     <_VersionFile>$(MSBuildThisFileDirectory)VERSION</_VersionFile>
     <_VersionText>$([System.IO.File]::ReadAllText('$(_VersionFile)').Trim())</_VersionText>
     <Version>$([System.Text.RegularExpressions.Regex]::Replace('$(_VersionText)', '^[Vv]', ''))</Version>
+    <!-- .NET SDK 8's bundled libgit2 cannot read SHA-256 object-format repos; this project does not need SourceLink. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
   </PropertyGroup>
 </Project>
