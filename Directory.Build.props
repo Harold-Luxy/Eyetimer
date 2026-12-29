@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <_VersionFile>$(MSBuildThisFileDirectory)VERSION</_VersionFile>
+    <_VersionText>$([System.IO.File]::ReadAllText('$(_VersionFile)').Trim())</_VersionText>
+    <Version>$([System.Text.RegularExpressions.Regex]::Replace('$(_VersionText)', '^[Vv]', ''))</Version>
+  </PropertyGroup>
+</Project>

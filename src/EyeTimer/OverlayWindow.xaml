@@ -1,0 +1,24 @@
+<Window x:Class="EyeTimer.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EyeTimerOverlay"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize"
+        ShowActivated="False"
+        Focusable="False"
+        SizeToContent="WidthAndHeight"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <Border x:Name="Root" CornerRadius="8" Background="#50000000" Padding="12,6">
+        <TextBlock x:Name="Label"
+                   Text="待机"
+                   FontSize="16"
+                   FontFamily="Microsoft YaHei UI"
+                   Foreground="White"
+                   VerticalAlignment="Center" />
+    </Border>
+</Window>

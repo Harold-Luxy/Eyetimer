@@ -1,0 +1,11 @@
+# Build outputs
+bin/
+obj/
+dist/
+
+# Local debug output
+debug.log
+
+# IDE / user files
+.vs/
+*.user

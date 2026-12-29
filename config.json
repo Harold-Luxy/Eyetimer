@@ -1,0 +1,20 @@
+{
+  "focusMinutes": 20,
+  "idleResetMinutes": 5,
+  "restSeconds": 60,
+  "autostart": true,
+  "overlayEnabled": true,
+  "overlayX": -1,
+  "overlayY": -1,
+  "width": 0,
+  "height": 0,
+  "paddingX": 12,
+  "paddingY": 6,
+  "cornerRadius": 8,
+  "fontSize": 16,
+  "fontFace": "Microsoft YaHei UI",
+  "backgroundColor": "#50000000",
+  "focusColor": "#FFFFFFFF",
+  "restColor": "#FFFFE066",
+  "idleColor": "#FF9E9E9E"
+}
