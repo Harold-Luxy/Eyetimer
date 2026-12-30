@@ -10,6 +10,10 @@ Windows 托盘小工具：连续用电脑 20 分钟后提醒望远 60 秒。支�
 |---|---|
 | <img src="src/example/rest-countdown.png" width="420" alt="望远倒计时弹窗"> | <img src="src/example/rest-awaiting.png" width="420" alt="倒计时结束弹窗"> |
 
+| 专注倒计时浮窗 | 设置窗口 |
+|---|---|
+| <img src="src/example/overlay-focus.png" width="360" alt="专注倒计时浮窗"> | <img src="src/example/setting.png" width="360" alt="设置窗口"> |
+
 ## 功能
 
 - 专注倒计时默认 20 分钟，从最近一次键盘/鼠标操作起算；启动时若最近 5 分钟内有操作，则从那次操作倒推起算。
