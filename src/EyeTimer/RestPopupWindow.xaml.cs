@@ -19,7 +19,6 @@ public partial class RestPopupWindow : Window
     private const int GwlExStyle = -20;
     private const int WsExTransparent = 0x20;
     private const int WsExToolWindow = 0x80;
-    private const uint SwpNoSize = 0x0001;
     private const uint SwpNoActivate = 0x0010;
     private static readonly IntPtr HwndTopmost = new(-1);
 
@@ -66,19 +65,22 @@ public partial class RestPopupWindow : Window
         if (new WindowInteropHelper(this).Handle != IntPtr.Zero) Anchor();
     }
 
-    /// <summary>锚点未变化时返回 false；变化时更新并立即重定位。</summary>
+    /// <summary>
+    /// 锚点未变化时返回 false；无论是否变化都重新套用位置和物理尺寸，
+    /// 避免显示旋转或 DPI 切换后窗口被缩成错误的像素尺寸。
+    /// </summary>
     public bool UpdateAnchorIfChanged(int x, int y, int width, int height)
     {
-        if (_hasAnchor &&
-            _anchorX == x && _anchorY == y && _anchorWidth == width && _anchorHeight == height)
-            return false;
+        bool changed = !_hasAnchor ||
+                       _anchorX != x || _anchorY != y ||
+                       _anchorWidth != width || _anchorHeight != height;
         _anchorX = x;
         _anchorY = y;
         _anchorWidth = width;
         _anchorHeight = height;
         _hasAnchor = true;
         Anchor();
-        return true;
+        return changed;
     }
 
     /// <summary>
@@ -192,7 +194,9 @@ public partial class RestPopupWindow : Window
         if (!_hasAnchor) return;
         var hwnd = new WindowInteropHelper(this).Handle;
         if (hwnd == IntPtr.Zero) return;
-        SetWindowPos(hwnd, HwndTopmost, _anchorX, _anchorY, 0, 0, SwpNoSize | SwpNoActivate);
+        // 只移动不缩放时，显示器旋转或 DPI 切换后 WPF 可能把窗口保持在错误的像素尺寸，
+        // 导致内容被裁切；这里按目标屏幕的物理像素尺寸显式校准。
+        SetWindowPos(hwnd, HwndTopmost, _anchorX, _anchorY, _anchorWidth, _anchorHeight, SwpNoActivate);
         Log.Write($"popup {Id} anchor {DeviceName} {_anchorX},{_anchorY} size={_anchorWidth}x{_anchorHeight}");
     }
 }

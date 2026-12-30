@@ -1,4 +1,4 @@
-# EyeTimer 护眼定时器 V1.0.1
+# EyeTimer 护眼定时器 V1.0.2
 
 Windows 托盘小工具：连续用电脑 20 分钟后提醒望远 60 秒。支持多显示器、混合 DPI 与可选小浮窗。
 
@@ -59,7 +59,7 @@ Windows 托盘小工具：连续用电脑 20 分钟后提醒望远 60 秒。支�
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-脚本先跑测试，再发布依赖框架的单文件 `dist\EyeTimer.exe`；已有的 `dist\config.json` 会原样保留。版本号统一来自根目录 `VERSION`（当前 `V1.0.1`）。调试日志：设置 `EYETIMER_DEBUG=1`，exe 同目录生成 `debug.log`。
+脚本先跑测试，再发布依赖框架的单文件 `dist\EyeTimer.exe`；已有的 `dist\config.json` 会原样保留。版本号统一来自根目录 `VERSION`（当前 `V1.0.2`）。调试日志：设置 `EYETIMER_DEBUG=1`，exe 同目录生成 `debug.log`。
 
 ## 已知限制
 
