@@ -4,6 +4,12 @@ Windows 托盘小工具：连续用电脑 20 分钟后提醒望远 60 秒。支�
 
 仅 Windows x64；C# / .NET 8（WPF）；依赖框架的单文件 exe。
 
+## 截图
+
+| 望远倒计时 | 倒计时结束 |
+|---|---|
+| <img src="src/example/rest-countdown.png" width="420" alt="望远倒计时弹窗"> | <img src="src/example/rest-awaiting.png" width="420" alt="倒计时结束弹窗"> |
+
 ## 功能
 
 - 专注倒计时默认 20 分钟，从最近一次键盘/鼠标操作起算；启动时若最近 5 分钟内有操作，则从那次操作倒推起算。
