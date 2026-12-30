@@ -113,7 +113,6 @@
             </Grid>
 
             <TextBlock x:Name="AwaitingText"
-                       Text="操作电脑以开始下一轮计时"
                        FontSize="28"
                        FontWeight="SemiBold"
                        Foreground="#FFFFFFFF"
@@ -121,7 +120,11 @@
                        VerticalAlignment="Center"
                        TextWrapping="Wrap"
                        TextAlignment="Center"
-                       Visibility="Collapsed" />
+                       Visibility="Collapsed">
+                <Run Text="望远倒计时已结束" />
+                <LineBreak />
+                <Run Text="操作电脑以开始下一轮专注计时" />
+            </TextBlock>
 
             <Button Style="{StaticResource CloseButtonStyle}"
                     Content="✕"

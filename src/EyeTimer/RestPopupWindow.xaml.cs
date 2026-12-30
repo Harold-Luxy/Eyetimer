@@ -122,7 +122,7 @@ public partial class RestPopupWindow : Window
 
     /// <summary>
     /// 倒计时结束但弹窗不关闭：隐藏倒计时/进度条/说明，只保留主提示
-    /// 「操作电脑以开始下一轮计时」；右上角关闭按钮（及 Esc / Alt+F4）仍可用。
+    /// 「望远倒计时已结束」「操作电脑以开始下一轮专注计时」；右上角关闭按钮（及 Esc / Alt+F4）仍可用。
     /// </summary>
     public void ShowAwaitingMessage()
     {
