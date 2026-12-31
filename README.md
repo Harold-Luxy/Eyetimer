@@ -1,8 +1,8 @@
-# EyeTimer 护眼定时器 V1.0.2
+# EyeTimer 护眼定时器 V2.0.0
 
 Windows 托盘小工具：连续用电脑 20 分钟后提醒望远 60 秒。支持多显示器、混合 DPI 与可选小浮窗。
 
-仅 Windows x64；C# / .NET 8（WPF）；依赖框架的单文件 exe。
+仅 Windows x64；原生 C++ / Win32（MSVC v143、静态 CRT、GDI+ 分层窗口）；单文件 exe，不依赖 .NET 运行时。
 
 版本变更见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -29,8 +29,8 @@ Windows 托盘小工具：连续用电脑 20 分钟后提醒望远 60 秒。支�
 
 ## 运行
 
-- 下载 [Releases](https://github.com/Harold-Luxy/Eyetimer/releases) 中的 `EyeTimer.exe`，放到可写目录运行。
-- 需要 .NET 8 WindowsDesktop 运行时。首次运行在同目录生成 `config.json`；默认开启开机自启（托盘右键可关闭）。
+- 从 [Releases](https://github.com/Harold-Luxy/Eyetimer/releases) 下载已发布的 `EyeTimer.exe`，或按下方构建步骤从当前源码生成原生版，运行时放到可写目录。
+- 原生版不需要 .NET 运行时。首次运行在同目录生成 `config.json`；默认开启开机自启（托盘右键可关闭）。
 - 直接编辑 `config.json` 后点托盘「重新加载配置」；或在「设置...」修改三个时长并立即生效。
 
 ## 配置
@@ -55,13 +55,13 @@ Windows 托盘小工具：连续用电脑 20 分钟后提醒望远 60 秒。支�
 
 ## 构建
 
-需要 .NET 8 SDK。在项目目录运行：
+需要 Visual Studio 2022 Build Tools 的 C++ 工具链（MSVC v143 x64，含 Windows SDK）。在项目目录运行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-脚本先跑测试，再发布依赖框架的单文件 `dist\EyeTimer.exe`；已有的 `dist\config.json` 会原样保留。版本号统一来自根目录 `VERSION`（当前 `V1.0.2`）。调试日志：设置 `EYETIMER_DEBUG=1`，exe 同目录生成 `debug.log`。
+脚本先编译并运行两个原生测试程序（状态机 55 条、配置 29 条，共 84 条），再用 MSVC 编译静态 CRT 的 `dist\EyeTimer.exe`；已有的 `dist\config.json` 会原样保留。加 `-SkipTests` 可跳过测试。版本号统一来自根目录 `VERSION`（当前 `V2.0.0`）并写入 exe 版本资源。调试日志：设置 `EYETIMER_DEBUG=1`，exe 同目录生成 `debug.log`。
 
 ## 已知限制
 
